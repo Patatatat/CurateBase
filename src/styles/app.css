@@ -785,6 +785,12 @@ textarea {
   color: var(--text-subtle);
 }
 
+[data-theme='notebook'] .ref-url-line {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.1rem;
+}
+
 .ref-host {
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -803,7 +809,7 @@ textarea {
   align-items: flex-start;
   gap: 0.42rem;
   padding: 0.45rem 0.65rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--note-accent, var(--accent));
   background: var(--surface-subtle);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 0.84rem;
@@ -814,7 +820,7 @@ textarea {
 .ref-note-icon {
   margin-top: 0.2rem;
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--note-accent, var(--accent));
 }
 
 .ref-meta-row {

@@ -21,6 +21,7 @@
   --accent-hover: #173d60;
   --accent-soft: #e6eff7;
   --accent-text: #ffffff;
+  --note-accent: #1f4e79;
 
   --danger: #b42318;
   --danger-soft: #fef3f2;
@@ -65,11 +66,14 @@
   --accent-hover: #225344;
   --accent-soft: #e3efe9;
   --accent-text: #ffffff;
+  --note-accent: #b86a4b;
 
   --font-heading: Georgia, 'Cambria', 'Times New Roman', serif;
   --radius-sm: 5px;
   --radius-md: 9px;
   --radius-lg: 13px;
+  --shadow-sm: 0 1px 3px rgba(42, 36, 29, 0.06);
+  --shadow-md: 0 10px 28px rgba(42, 36, 29, 0.14);
   --item-pad-y: 1rem;
   --item-pad-x: 1.15rem;
   --item-gap: 0.8rem;
@@ -96,6 +100,7 @@
   --accent-hover: #2b3fb0;
   --accent-soft: #e9edfc;
   --accent-text: #ffffff;
+  --note-accent: #364fc7;
 
   --radius-sm: 4px;
   --radius-md: 7px;

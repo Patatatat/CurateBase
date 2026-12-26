@@ -2,6 +2,7 @@ import React from 'react';
 import {
   ArrowRight,
   BookMarked,
+  ExternalLink,
   FileJson,
   GitMerge,
   Github,
@@ -15,6 +16,7 @@ import {
 import { BrandMark } from '../components/BrandMark';
 
 const REPO_URL = 'https://github.com/Patatatat/CurateBase';
+const PLANVISUAL_URL = 'https://planitvisually.com/b/curatebase-visual-direction';
 
 const FEATURES = [
   {
@@ -51,34 +53,40 @@ const FEATURES = [
 
 const DIRECTIONS = [
   {
-    id: 'A',
-    name: 'Clean Digital Library',
-    tag: 'Default',
-    bg: '#f4f6f8',
-    surface: '#ffffff',
-    accent: '#1f4e79',
-    text: '#16202a',
-    summary: 'Crisp cool-neutral catalogue designed for rapid scanning and clear metadata hierarchy.',
-  },
-  {
     id: 'B',
     name: 'Warm Research Notebook',
-    tag: 'Switchable',
+    tag: 'Selected Default',
+    selected: true,
     bg: '#f5f0e6',
     surface: '#fffdf8',
     accent: '#2d6a58',
     text: '#2a241d',
-    summary: 'Archival paper warmth with serif headings for comfortable long-form reading and notes.',
+    summary:
+      'Archival parchment warmth, deep forest-green accents, terracotta note margins, and editorial serif headings.',
+  },
+  {
+    id: 'A',
+    name: 'Clean Digital Library',
+    tag: 'Switchable',
+    selected: false,
+    bg: '#f4f6f8',
+    surface: '#ffffff',
+    accent: '#1f4e79',
+    text: '#16202a',
+    summary:
+      'Crisp cool-neutral catalogue designed for rapid scanning and clean sans-serif hierarchy.',
   },
   {
     id: 'C',
     name: 'Dense Bookmark Manager',
     tag: 'Switchable',
+    selected: false,
     bg: '#eef2f6',
     surface: '#ffffff',
     accent: '#364fc7',
     text: '#111827',
-    summary: 'Compact friendly spacing and crisp rules tailored for power users with larger libraries.',
+    summary:
+      'Compact friendly spacing and crisp rules tailored for power users with larger libraries.',
   },
 ];
 
@@ -97,7 +105,7 @@ export const LandingApp: React.FC = () => {
           </a>
           <nav className="nav-links" aria-label="Primary">
             <a href="#features">Features</a>
-            <a href="#visual-directions">Themes</a>
+            <a href="#visual-directions">Design</a>
             <a href="#run-locally">Self-Host</a>
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
               GitHub
@@ -147,12 +155,12 @@ export const LandingApp: React.FC = () => {
           <div className="landing-container screenshot-wrap">
             <figure className="screenshot-frame">
               <img
-                src="./screenshots/app-library-view.png"
-                alt="CurateBase web application displaying starter collections, quick capture bar, search and filters, and annotated references in the Clean Digital Library view."
+                src="./screenshots/app-notebook-view.png"
+                alt="CurateBase web application in the Warm Personal Research Notebook default theme, displaying starter collections, quick capture bar, search and filters, and annotated references."
               />
               <figcaption>
                 Live CurateBase interface running entirely client-side with synthetic starter
-                collections.
+                collections in the selected Warm Personal Research Notebook theme.
               </figcaption>
             </figure>
           </div>
@@ -186,16 +194,40 @@ export const LandingApp: React.FC = () => {
         <section id="visual-directions" className="landing-section section-alt">
           <div className="landing-container">
             <div className="section-head">
-              <h2>Three switchable visual directions</h2>
+              <h2>Crafted as a warm research notebook</h2>
               <p>
-                Switch between <strong>A</strong>, <strong>B</strong>, and <strong>C</strong> inside
-                the app sidebar anytime. Previews below are placeholder swatches pending PlanVisual
-                MCP board approval.
+                <strong>Direction B (Warm Personal Research Notebook)</strong> was chosen on our{' '}
+                <a
+                  href={PLANVISUAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-link"
+                >
+                  PlanVisual design board
+                  <ExternalLink size={12} />
+                </a>
+                . Directions <strong>A</strong> and <strong>C</strong> remain switchable anytime in
+                the app sidebar.
               </p>
             </div>
+
+            <figure className="concept-frame">
+              <img
+                src="./assets/direction-b-concept.jpg"
+                alt="Approved PlanVisual concept sheet for CurateBase Direction B — Warm Personal Research Notebook, showing the bookplate ribbon emblem, parchment color palette, and editorial interface mockup."
+              />
+              <figcaption>
+                Approved Direction B concept sheet — Warm Personal Research Notebook (archival
+                bookplate emblem, parchment paper, forest-green ink, and terracotta note rules).
+              </figcaption>
+            </figure>
+
             <div className="directions-grid">
               {DIRECTIONS.map((dir) => (
-                <article key={dir.id} className="direction-card">
+                <article
+                  key={dir.id}
+                  className={`direction-card ${dir.selected ? 'direction-card-selected' : ''}`}
+                >
                   <div
                     className="direction-swatch"
                     style={{ background: dir.bg, borderColor: dir.accent }}
@@ -215,7 +247,9 @@ export const LandingApp: React.FC = () => {
                       <h3>
                         {dir.id} · {dir.name}
                       </h3>
-                      <span className="direction-tag">{dir.tag}</span>
+                      <span className={`direction-tag ${dir.selected ? 'direction-tag-selected' : ''}`}>
+                        {dir.tag}
+                      </span>
                     </div>
                     <p>{dir.summary}</p>
                   </div>
@@ -275,6 +309,9 @@ npm run build    # Build static site into dist/`}</code>
             <a href="./app.html">Open App</a>
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
               Source Code
+            </a>
+            <a href={PLANVISUAL_URL} target="_blank" rel="noopener noreferrer">
+              Design Board
             </a>
             <a href={`${REPO_URL}/blob/main/docs/data-model.md`} target="_blank" rel="noopener noreferrer">
               Data Model

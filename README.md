@@ -6,7 +6,7 @@
 - **Launch CurateBase App:** https://patatatat.github.io/CurateBase/app.html
 - **Repository:** https://github.com/Patatatat/CurateBase
 
-![CurateBase Clean Digital Library view](public/screenshots/app-library-view.png)
+![CurateBase Warm Personal Research Notebook view](public/screenshots/app-notebook-view.png)
 
 ## Key Features
 
@@ -17,7 +17,7 @@
 - **Normalized URL Duplicate Detection:** Strips harmless trailing slashes and default ports while **preserving meaningful query parameters**, then lets you choose **Merge**, **Keep Both**, or **Cancel** without silent data loss.
 - **Browser Bookmark HTML Import:** Preview Netscape bookmark HTML exports (Chrome, Firefox, Edge, Safari, Brave), map folders to collections, select items to import, handle duplicates, and view invalid URL reports before committing.
 - **Portable JSON Backup & Restore:** Export your entire library or a single collection as versioned JSON (`schemaVersion: 2`). Imports validate records, preview duplicates, and automatically migrate legacy `v1` exports.
-- **Three Switchable Visual Directions:** Switch between **A · Clean Digital Library** (default), **B · Warm Research Notebook**, and **C · Dense Bookmark Manager** anytime in the sidebar.
+- **Three Switchable Visual Directions:** Defaults to **B · Warm Personal Research Notebook** (selected on [PlanVisual](https://planitvisually.com/b/curatebase-visual-direction)), with **A · Clean Digital Library** and **C · Dense Bookmark Manager** switchable anytime in the sidebar.
 - **Keyboard Shortcuts & Accessibility:** `/` focuses search, `n` focuses quick capture, `Escape` closes modals, visible `:focus-visible` outlines, skip link, semantic landmarks, responsive mobile drawer, and `prefers-reduced-motion` support.
 - **100% Local-First Privacy:** All data stays inside your browser's IndexedDB. CurateBase does **not** fetch arbitrary external pages for metadata, does **not** require a login or backend, and contains **no telemetry or analytics**.
 
@@ -25,9 +25,13 @@
 
 MVP features (Milestones 1–6) are implemented, tested (unit + storage migration + E2E user journey), built as a static GitHub Pages bundle, and documented.
 
-### Visual Direction & PlanVisual Status
+### Visual Direction & PlanVisual Board
 
-The `CurateBase.md` brief specifies connecting **PlanVisual** (`https://planitvisually.com/mcp`) for the visual planning board. In this environment, `planvisual` is registered in Antigravity's MCP config, but no interactive OAuth connection was active during development, so no PlanVisual board could be created automatically. Placeholder SVG branding and theme swatches are clearly documented in [`docs/design-decisions.md`](docs/design-decisions.md) alongside exact steps to connect PlanVisual and swap in approved assets later.
+The visual direction was explored and approved on **PlanVisual**: https://planitvisually.com/b/curatebase-visual-direction.
+
+- **Selected Default:** **Direction B — Warm Personal Research Notebook** (parchment `#f5f0e6`, cream cards `#fffdf8`, forest-green `#2d6a58`, terracotta note rules `#b86a4b`, editorial serif headings, and bookplate ribbon-bookmark emblem).
+- **Preserved Alternatives:** Directions **A (Clean Digital Library)** and **C (Dense Friendly Bookmark Manager)** remain preserved on the PlanVisual board and switchable inside the app sidebar.
+- See [`docs/design-decisions.md`](docs/design-decisions.md) for the full asset inventory and design notes.
 
 ## Getting Started (Local Development)
 

@@ -47,7 +47,7 @@ export const CurateBaseApp: React.FC<CurateBaseAppProps> = ({ dbName }) => {
     } catch {
       // Ignore storage access errors in restricted contexts
     }
-    return 'library';
+    return 'notebook';
   });
 
   const [viewMode, setViewMode] = useState<ViewMode>(() => {

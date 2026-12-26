@@ -5,8 +5,8 @@ interface BrandMarkProps {
 }
 
 /**
- * Placeholder SVG emblem representing stacked reference cards on a research shelf.
- * Documented in docs/design-decisions.md; replaceable with an approved PlanVisual asset.
+ * CurateBase bookplate & ribbon-bookmark emblem matching the approved
+ * Direction B (Warm Personal Research Notebook) visual direction selected on PlanVisual.
  */
 export const BrandMark: React.FC<BrandMarkProps> = ({ size = 28 }) => (
   <svg
@@ -17,13 +17,21 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ size = 28 }) => (
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent, #1f4e79)" />
-    <rect x="7.5" y="7.5" width="4.5" height="17" rx="1.4" fill="#ffffff" fillOpacity="0.95" />
-    <rect x="13.8" y="9.5" width="4.5" height="15" rx="1.4" fill="#ffffff" fillOpacity="0.78" />
     <path
-      d="M20.2 8.2L24.5 9.6L21.9 24.1L17.6 22.7L20.2 8.2Z"
-      fill="#ffffff"
-      fillOpacity="0.92"
+      d="M7 2.5H25C25 4.8 27.2 7 29.5 7V25C27.2 25 25 27.2 25 29.5H7C7 27.2 4.8 25 2.5 25V7C4.8 7 7 4.8 7 2.5Z"
+      fill="var(--surface, #fffdf8)"
+      stroke="var(--accent, #2d6a58)"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M8.5 5H23.5C23.9 6.6 25.4 8.1 27 8.5V23.5C25.4 23.9 23.9 25.4 23.5 27H8.5C8.1 25.4 6.6 23.9 5 23.5V8.5C6.6 8.1 8.1 6.6 8.5 5Z"
+      stroke="var(--border-strong, #c7b99f)"
+      strokeWidth="1"
+    />
+    <path
+      d="M11 8.5H21V23.2L16 19.3L11 23.2V8.5Z"
+      fill="var(--accent, #2d6a58)"
     />
   </svg>
 );
