@@ -132,6 +132,7 @@ export const ReferenceList: React.FC<ReferenceListProps> = ({
                       className="ref-link"
                     >
                       {item.title}
+                      {'\u00A0'}
                       <ExternalLink size={13} className="ref-ext-icon" aria-hidden="true" />
                     </a>
                   ) : (

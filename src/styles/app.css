@@ -299,9 +299,9 @@
 }
 
 .sidebar-data-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .local-privacy-badge {
@@ -579,6 +579,13 @@ textarea {
   padding-right: 2rem;
 }
 
+.search-box input::-webkit-search-cancel-button,
+.search-box input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .search-clear {
   position: absolute;
   right: 0.35rem;
@@ -734,9 +741,11 @@ textarea {
 }
 
 .ref-ext-icon {
-  margin-left: 0.3rem;
+  display: inline-block;
+  margin-left: 0.28rem;
   vertical-align: -1px;
   color: var(--text-subtle);
+  flex-shrink: 0;
 }
 
 .ref-actions {
