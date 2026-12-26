@@ -1,0 +1,151 @@
+/* CurateBase Design Tokens — Three switchable visual directions (A, B, C)
+ * Zero external font CDNs or third-party resources; local/system stacks only.
+ */
+
+:root,
+[data-theme='library'] {
+  /* Direction A (Default): Clean Digital Library / Catalogue */
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-subtle: #eef1f5;
+  --surface-hover: #e8edf3;
+  --sidebar-bg: #fafbfc;
+  --border: #d9dfe7;
+  --border-strong: #bcc6d3;
+
+  --text: #16202a;
+  --text-muted: #526070;
+  --text-subtle: #667587;
+
+  --accent: #1f4e79;
+  --accent-hover: #173d60;
+  --accent-soft: #e6eff7;
+  --accent-text: #ffffff;
+
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --warning: #9a5700;
+  --warning-soft: #fff6e6;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+  --item-pad-y: 0.85rem;
+  --item-pad-x: 1rem;
+  --item-gap: 0.65rem;
+  --body-size: 0.92rem;
+  --title-size: 1rem;
+  --focus-ring: 0 0 0 3px rgba(31, 78, 121, 0.35);
+}
+
+[data-theme='notebook'] {
+  /* Direction B: Warm Personal Research Notebook */
+  --bg: #f5f0e6;
+  --surface: #fffdf8;
+  --surface-subtle: #ede6d8;
+  --surface-hover: #e5dccb;
+  --sidebar-bg: #efe9dc;
+  --border: #dfd5c2;
+  --border-strong: #c7b99f;
+
+  --text: #2a241d;
+  --text-muted: #5e5344;
+  --text-subtle: #746755;
+
+  --accent: #2d6a58;
+  --accent-hover: #225344;
+  --accent-soft: #e3efe9;
+  --accent-text: #ffffff;
+
+  --font-heading: Georgia, 'Cambria', 'Times New Roman', serif;
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --item-pad-y: 1rem;
+  --item-pad-x: 1.15rem;
+  --item-gap: 0.8rem;
+  --body-size: 0.94rem;
+  --title-size: 1.06rem;
+  --focus-ring: 0 0 0 3px rgba(45, 106, 88, 0.35);
+}
+
+[data-theme='compact'] {
+  /* Direction C: Dense Friendly Bookmark Manager */
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-subtle: #e7ecf2;
+  --surface-hover: #dde4ee;
+  --sidebar-bg: #f7f9fc;
+  --border: #d2dae4;
+  --border-strong: #b4c0cf;
+
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #64748b;
+
+  --accent: #364fc7;
+  --accent-hover: #2b3fb0;
+  --accent-soft: #e9edfc;
+  --accent-text: #ffffff;
+
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --item-pad-y: 0.55rem;
+  --item-pad-x: 0.8rem;
+  --item-gap: 0.35rem;
+  --body-size: 0.84rem;
+  --title-size: 0.92rem;
+  --focus-ring: 0 0 0 3px rgba(54, 79, 199, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
